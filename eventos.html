@@ -250,6 +250,10 @@ details.raw textarea{display:block;width:calc(100% - 32px);margin:0 16px 16px;mi
 .send{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin-top:14px;color:#7d7592}
 .lnk{border:0;background:none;padding:10px 4px;color:#cfc8dd;font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:4px}
 .lnk:hover{color:#fff;text-decoration-color:#ff8a57}
+.sent2{margin-top:22px;padding:18px 18px 18px 22px;border-radius:20px;background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.32);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.sent2 p{margin:0;font-weight:600;color:#e3dcef;flex:1 1 240px}
+.sent2 .cta{flex:0 0 auto}
+.cta:disabled{opacity:.7;cursor:wait;transform:none}
 .okmsg{display:none;margin-top:14px;padding:12px 16px;border-radius:14px;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.4);color:#8ff0c3;font-weight:700;font-size:14.5px}
 .okmsg.show{display:block;animation:rise .4s cubic-bezier(.3,.9,.3,1)}
 .sign{margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -313,6 +317,7 @@ details.raw textarea{display:block;width:calc(100% - 32px);margin:0 16px 16px;mi
   .ask{font-size:20px;margin-top:32px}
   .hero h1{max-width:none}
   .sign .who2{text-align:left}
+  .sent2 .cta{flex:1 1 100%}
 }
 @media (max-width:640px){.snav .cta{white-space:nowrap}.snav .cta.ghost{padding:0 18px}.snav .cta.ghost span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -359,6 +364,7 @@ details.raw textarea{display:block;width:calc(100% - 32px);margin:0 16px 16px;mi
 "use strict";
 var WHATS = "5551999898118";
 var KEY = "autonomia-briefing-v1";
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbyqZnQwViYUdd3uS6OoCUlFmfDjKb-pbkLRxDduTp3zkp1EGV5Cn7JhMzabSeFG_UKkwA/exec";
 
 /* ---------- ícones ---------- */
 var I = {
@@ -446,7 +452,7 @@ var INTRO = {
   desenho:{palestra:"Vamos desenhar o tempo. Escolha a duração e eu mostro como ela se distribui.",workshop:"Hora de montar os módulos. Escolha a duração e veja o desenho tomando forma."},
   agenda:"Agora a parte prática: quando, onde e como.",
   tema:"Último bloco. Se preferir, toque no microfone e responda falando.",
-  resumo:"Pronto! Revise com calma. Ao enviar, o WhatsApp abre com tudo preenchido."
+  resumo:"Pronto! Revise com calma e toque em Enviar briefing. Chega direto para o Igor."
 };
 var R = {
   papel:{"Dono(a) / Sócio(a)":"Conversar direto com quem decide encurta o caminho.","Diretoria / C-level":"Ótimo. A visão da diretoria ajuda a calibrar a profundidade.","RH / Pessoas & Cultura":"RH enxerga a cultura de perto. Isso pesa muito no desenho.","Organizo o evento":"Perfeito. Vou facilitar para você levar as respostas certas para quem decide."},
@@ -544,7 +550,7 @@ function progress(){
   document.getElementById("pfill").style.width=p+"%";
   document.getElementById("pfill2").style.width=p+"%";
   var n=steps().length;
-  document.getElementById("pstep").textContent = !S.tipo || S.step===0 ? "Início" : (S.step===n ? "Concluído" : "Passo "+S.step+" de "+(n-1));
+  document.getElementById("pstep").textContent = !S.tipo || S.step===0 ? "Início" : (S.step===n ? (S.sent ? "Enviado" : "Concluído") : "Passo "+S.step+" de "+(n-1));
   renderMap();
 }
 function stepDone(st){ if(st.k==="resumo") return false; var ks=flat(st.q).filter(function(k){ return QD[k] && QD[k].t!=="tempo"; }); return ks.some(has); }
@@ -621,7 +627,7 @@ function pickHTML(t,ic,ti,dur,p,tags){
 
 function stepHTML(n){
   var all=steps(), st=all[n-1], total=all.length-1;
-  if(st.k==="resumo") return summaryHTML();
+  if(st.k==="resumo") return S.sent ? sentHTML() : summaryHTML();
   var h='<section class="g card"><div class="shead"><span class="stepn">Passo '+n+' de '+total+'</span><button type="button" class="tchip" data-go="0" title="Trocar entre palestra e workshop">'+(S.tipo==="workshop"?"Workshop":"Palestra")+' · trocar</button></div>'+
     '<h2>'+esc(st.n)+'</h2><p class="sdesc">'+esc(pick(st.d))+'</p>';
   st.q.forEach(function(it,i){ h+=qHTML(it,i+1); });
@@ -695,7 +701,7 @@ function texto(){
 function summaryHTML(){
   var MN={nome:"seu nome",empresa:"empresa",fone:"WhatsApp",email:"e-mail"}, miss=[]; ["nome","empresa","fone","email"].forEach(function(k){ if(!has(k)) miss.push(MN[k]); });
   var h='<section class="g card"><div class="shead"><span class="stepn ok">'+I.check+'Concluído</span><button type="button" class="tchip" data-go="0">'+(S.tipo==="workshop"?"Workshop":"Palestra")+' · trocar</button></div>'+
-    '<h2>Suas respostas estão <span class="gtx">prontas</span>.</h2><p class="sdesc">Revise e envie pelo WhatsApp. Se quiser mudar algo, toque em editar.</p>';
+    '<h2>Suas respostas estão <span class="gtx">prontas</span>.</h2><p class="sdesc">Revise e toque em Enviar briefing. Se quiser mudar algo, toque em editar.</p>';
   sections().forEach(function(s,i){
     h+='<div class="sumsec" style="--i:'+i+'"><div class="sh"><h3>'+s.n+'. '+esc(s.title)+'</h3><button type="button" class="ed" data-go="'+s.n+'">Editar</button></div>';
     if(s.rows.length){ h+='<dl>'; s.rows.forEach(function(r){ h+='<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'; }); h+='</dl>'; }
@@ -704,11 +710,23 @@ function summaryHTML(){
   });
   if(miss.length) h+='<div class="warn">Falta preencher: '+miss.join(", ")+'. Sem isso eu não consigo retornar o contato. <button type="button" class="ed" data-go="1">Completar</button></div>';
   h+='<details class="g raw"><summary>Ver o texto que será enviado</summary><textarea id="outbox" spellcheck="false" aria-label="Texto do briefing">'+esc(texto())+'</textarea></details>'+
-    '<div class="snav"><button type="button" class="cta ghost" data-act="prev">'+I.back+'<span>Voltar</span></button><button type="button" class="cta wa" data-act="zap">'+I.wa+'<span>Enviar no WhatsApp</span></button></div>'+
-    '<div class="send"><button type="button" class="lnk" data-act="copy">Copiar respostas</button><span aria-hidden="true">·</span><button type="button" class="lnk" data-act="fresh">Começar um novo briefing</button></div>'+
+    '<div class="warn" id="senderr" hidden>Não consegui enviar agora. Confira a internet e toque em <b>Tentar de novo</b>. Se preferir, envie pelo WhatsApp.</div>'+
+    '<input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
+    '<div class="snav"><button type="button" class="cta ghost" data-act="prev">'+I.back+'<span>Voltar</span></button><button type="button" class="cta" data-act="send"><span>Enviar briefing</span>'+I.arrow+'</button></div>'+
+    '<div class="send"><button type="button" class="lnk" data-act="zap">Enviar pelo WhatsApp</button><span aria-hidden="true">·</span><button type="button" class="lnk" data-act="copy">Copiar respostas</button><span aria-hidden="true">·</span><button type="button" class="lnk" data-act="fresh">Novo briefing</button></div>'+
     '<div class="okmsg" id="okmsg" role="status"></div>'+
     '<div class="sign"><p>Obrigado pelo tempo e pelo cuidado nas respostas. <b>Com esse mapa em mãos, a nossa conversa começa dois passos à frente.</b></p><div class="who2">Igor Drews<span>AUTONOM.IA · Estratégia de IA para líderes</span></div></div></section>';
   return h;
+}
+
+function sentHTML(){
+  var first=String(S.v.nome||"").trim().split(/\s+/)[0];
+  return '<section class="g card"><div class="shead"><span class="stepn ok">'+I.check+'Enviado</span></div>'+
+    '<h2>Briefing <span class="gtx">recebido</span>.</h2>'+
+    '<p class="sdesc">Obrigado'+(first?', '+esc(first):'')+'. Suas respostas chegaram para o Igor, e uma confirmação foi para <b>'+esc(S.v.email||"")+'</b>. O retorno vem em breve, pelo WhatsApp ou por e-mail.</p>'+
+    '<div class="sent2"><p>Quer adiantar a conversa? Avise também pelo WhatsApp.</p><button type="button" class="cta wa" data-act="zap">'+I.wa+'<span>Falar no WhatsApp</span></button></div>'+
+    '<div class="send"><button type="button" class="lnk" data-act="fresh">Começar um novo briefing</button></div>'+
+    '<div class="sign"><p>Obrigado pelo tempo e pelo cuidado nas respostas. <b>Com esse mapa em mãos, a nossa conversa começa dois passos à frente.</b></p><div class="who2">Igor Drews<span>AUTONOM.IA · Estratégia de IA para líderes</span></div></div></section>';
 }
 
 /* ---------- navegação ---------- */
@@ -786,6 +804,7 @@ document.addEventListener("click",function(e){
   else if(a==="prev"){ go(S.step-1,"b"); }
   else if(a==="resume"){ S.tipo=restored.tipo; S.v=restored.v||{}; var to=restored.step||1; restored=null; go(Math.max(1,to),"f"); }
   else if(a==="fresh"){ wipe(); S={tipo:null,step:0,v:{}}; restored=null; lastMsg=""; go(0,"b"); }
+  else if(a==="send"){ enviar(t); }
   else if(a==="zap"){ zap(); }
   else if(a==="copy"){ copiar(); }
 });
@@ -884,8 +903,44 @@ function micToggle(btn){
 /* ---------- envio ---------- */
 function outText(){ var b=document.getElementById("outbox"); return b && b.value.trim() ? b.value : texto(); }
 function ok(msg){ var m=document.getElementById("okmsg"); if(!m) return; m.textContent=msg; m.classList.add("show"); clearTimeout(ok.t); ok.t=setTimeout(function(){ m.classList.remove("show"); },3200); }
+var sending=false;
+function enviar(btn){
+  if(sending) return;
+  var miss=["nome","empresa","fone","email"].filter(function(k){ return !has(k); });
+  if(miss.length){ say("Antes de enviar, complete seu nome, empresa, WhatsApp e e-mail no passo 1."); mood("nod",650); go(1); return; }
+  sending=true; btn.disabled=true; btn.querySelector("span").textContent="Enviando...";
+  var er=document.getElementById("senderr"); if(er) er.hidden=true;
+  ag.classList.add("listen"); say("Enviando para o Igor...");
+  var campos={}; sections().forEach(function(s){ s.rows.forEach(function(r){ campos[r[0]]=r[1]; }); });
+  var hp=document.getElementById("hp");
+  var body=JSON.stringify({tipo:S.tipo, campos:campos, texto:outText(), origem:location.href+(document.referrer?" | ref: "+document.referrer:""), site:hp?hp.value:""});
+  var ctl=window.AbortController ? new AbortController() : null, tm=setTimeout(function(){ if(ctl) ctl.abort(); },30000);
+  fetch(ENDPOINT,{method:"POST",body:body,headers:{"Content-Type":"text/plain;charset=utf-8"},signal:ctl?ctl.signal:undefined})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ clearTimeout(tm); if(!j || !j.ok) throw new Error((j && j.erro) || "falha"); enviado(); })
+    .catch(function(){
+      clearTimeout(tm); sending=false; ag.classList.remove("listen");
+      btn.disabled=false; btn.querySelector("span").textContent="Tentar de novo";
+      var e2=document.getElementById("senderr"); if(e2) e2.hidden=false;
+      say("Não consegui enviar agora. Tente de novo em instantes, ou envie pelo WhatsApp.");
+    });
+}
+function enviado(){
+  sending=false; S.sent=true; ag.classList.remove("listen"); wipe();
+  if(window.fbq) try{ fbq("track","Lead",{content_name:"Briefing "+S.tipo}); }catch(err){}
+  stage.classList.remove("inF","inB"); stage.classList.add("out");
+  setTimeout(function(){
+    stage.innerHTML=sentHTML(); stage.classList.remove("out"); void stage.offsetWidth; stage.classList.add("inF");
+    say("Prontinho! Chegou para o Igor. Mandei uma confirmação para o seu e-mail."); mood("party",2100); progress();
+    var top=document.querySelector(".shell").getBoundingClientRect().top+window.pageYOffset-90;
+    window.scrollTo({top:Math.max(0,top),behavior:RM?"auto":"smooth"});
+  },220);
+}
+function curto(){
+  return "Olá, Igor! Sou "+(S.v.nome||"").trim()+", da "+(S.v.empresa||"").trim()+". Acabei de enviar pelo site o briefing "+(S.tipo==="workshop"?"do workshop":"da palestra")+" e fico à disposição para conversarmos.";
+}
 function zap(){
-  var url="https://wa.me/"+WHATS+"?text="+encodeURIComponent(outText());
+  var url="https://wa.me/"+WHATS+"?text="+encodeURIComponent(S.sent ? curto() : outText());
   if(window.fbq) try{ fbq("track","Contact",{content_name:"Briefing "+S.tipo}); }catch(err){}
   say("Abrindo o WhatsApp. Lá é só tocar em enviar. Obrigado!"); mood("party",2100);
   var win=null; try{ win=window.open(url,"_blank"); }catch(err){}
