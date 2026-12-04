@@ -68,6 +68,8 @@ h3{font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .sm-only{display:none}
 .foot{position:relative;max-width:1180px;margin:0 auto;padding:26px 24px 46px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;color:#a59db9;font-size:14px}
 .foot .logo{font-size:17px;padding:0}
+.toast{display:none}
+.toast .tdot{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#ffb27a 18%,#ff6a2c 45%,#ff2d78 80%,#7a2bff);box-shadow:0 0 12px rgba(255,60,130,.5)}
 /* barra de progresso */
 .prog{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.06);z-index:80}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6a2c,#ff2d78,#9a5bff);box-shadow:0 0 14px rgba(255,45,120,.7);border-radius:0 3px 3px 0;transition:width .6s cubic-bezier(.3,.9,.3,1)}
@@ -117,6 +119,7 @@ h3{font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .mi.done{color:#e3dcef}
 .mi.done .mn{background:rgba(61,220,151,.14);border-color:rgba(61,220,151,.45);color:#3ddc97}
 .mi.cur{background:rgba(255,106,44,.1);color:#fff}
+.mi.fin{background:rgba(61,220,151,.1);color:#fff}
 .mi.cur .mn{background:linear-gradient(100deg,#ff6a2c,#ff2d78);border-color:transparent;color:#1a0706;box-shadow:0 6px 18px rgba(255,45,120,.4)}
 
 /* palco das etapas */
@@ -127,6 +130,7 @@ h3{font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .card{padding:34px 34px 28px}
 .shead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .stepn{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,106,44,.12);border:1px solid rgba(255,138,87,.35);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ff8a57}
+.stepn.ok{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.45);color:#3ddc97}
 .tchip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:12.5px;font-weight:700;color:#cfc8dd;cursor:pointer}
 .tchip:hover{border-color:#ff8a57;color:#fff}
 .card h2{margin-top:16px}
@@ -142,7 +146,7 @@ h3{font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.01em}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.ch{position:relative;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#e3dcef;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .2s,border-color .2s,background .2s,color .2s,box-shadow .2s;user-select:none;-webkit-user-select:none}
+.ch{position:relative;text-align:left;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#e3dcef;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .2s,border-color .2s,background .2s,color .2s,box-shadow .2s;user-select:none;-webkit-user-select:none}
 .ch:hover{border-color:#ff8a57;color:#fff;transform:translateY(-2px)}
 .ch.on{background:linear-gradient(100deg,#ff6a2c,#ff2d78);border-color:transparent;color:#1a0706;font-weight:800;box-shadow:0 10px 26px -8px rgba(255,45,120,.6),inset 0 1px 0 rgba(255,255,255,.4);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 .ch.dim{opacity:.45}
@@ -152,6 +156,7 @@ input[type=text],textarea{width:100%;border:1px solid rgba(255,255,255,.16);bord
 textarea{min-height:110px;resize:vertical;padding-bottom:60px;line-height:1.5}
 input[type=text]:focus,textarea:focus{outline:none;border-color:#ff8a57;background:rgba(255,255,255,.08);box-shadow:0 0 0 4px rgba(255,106,44,.16)}
 ::placeholder{color:#7d7592}
+input.short{max-width:180px}
 .err input,.err textarea{border-color:#ff5c7a;box-shadow:0 0 0 4px rgba(255,92,122,.15);animation:shake .4s}
 .cond{display:none;margin-top:12px}
 .cond.show{display:block;animation:rise .4s cubic-bezier(.3,.9,.3,1)}
@@ -242,8 +247,9 @@ details.raw summary::-webkit-details-marker{display:none}
 details.raw summary::after{content:"+";font-size:22px;line-height:1;color:#ff8a57;transition:transform .3s}
 details.raw[open] summary::after{transform:rotate(45deg)}
 details.raw textarea{display:block;width:calc(100% - 32px);margin:0 16px 16px;min-height:260px;padding-bottom:14px;font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:13px}
-.send{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.send .cta{flex:1 1 220px}
+.send{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin-top:14px;color:#7d7592}
+.lnk{border:0;background:none;padding:10px 4px;color:#cfc8dd;font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:4px}
+.lnk:hover{color:#fff;text-decoration-color:#ff8a57}
 .okmsg{display:none;margin-top:14px;padding:12px 16px;border-radius:14px;background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.4);color:#8ff0c3;font-weight:700;font-size:14.5px}
 .okmsg.show{display:block;animation:rise .4s cubic-bezier(.3,.9,.3,1)}
 .sign{margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -273,7 +279,7 @@ details.raw textarea{display:block;width:calc(100% - 32px);margin:0 16px 16px;mi
 
 @media (max-width:980px){
   .shell{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:22px}
-  .side{order:-1;top:84px;transition:transform .3s,opacity .3s}
+  .side{order:-1;position:static}
   .map{display:none}
   .agcard{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:22px;background:linear-gradient(140deg,rgba(44,32,60,.86),rgba(16,12,26,.86))}
   .agbox{height:76px;width:66px;flex-shrink:0;font-size:3.3px;margin:0}
@@ -281,7 +287,12 @@ details.raw textarea{display:block;width:calc(100% - 32px);margin:0 16px 16px;mi
   .who{font-size:10px;letter-spacing:.14em}
   .say{font-size:14px;margin-top:4px;min-height:2.9em;line-height:1.42}
   .pmini{margin-top:6px;font-size:11px}
-  body.kb .side{transform:translateY(-140%);opacity:0;pointer-events:none}
+  .saved{display:none}
+  .snav{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;margin:26px -6px 0;padding:8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:linear-gradient(140deg,rgba(44,32,60,.94),rgba(16,12,26,.94));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(4,2,10,.55)}
+  .snav .cta{min-height:48px}
+  .toast{display:flex;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;background:linear-gradient(140deg,rgba(44,32,60,.95),rgba(16,12,26,.95));border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(4,2,10,.55);font-size:14px;font-weight:600;line-height:1.4;color:#f4f0fb;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s}
+  .toast.show{opacity:1;transform:none}
+  body.kb .toast{display:none}
 }
 @media (max-width:640px){
   .wrap{padding:0 14px}
@@ -303,6 +314,7 @@ details.raw textarea{display:block;width:calc(100% - 32px);margin:0 16px 16px;mi
   .hero h1{max-width:none}
   .sign .who2{text-align:left}
 }
+@media (max-width:640px){.snav .cta{white-space:nowrap}.snav .cta.ghost{padding:0 18px}.snav .cta.ghost span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -337,6 +349,8 @@ details.raw textarea{display:block;width:calc(100% - 32px);margin:0 16px 16px;mi
   </aside>
 </div>
 
+<div class="toast" id="toast" aria-hidden="true"><i class="tdot"></i><span id="toastx"></span></div>
+
 <footer class="foot"><div><span class="logo">AUTONOM<span class="dot s"></span>IA</span><span style="margin-left:14px">Estratégia de Inteligência Artificial para líderes e empresas.</span></div><div>© 2026 AUTONOM.IA · Todos os direitos reservados.</div></footer>
 </div>
 
@@ -365,10 +379,10 @@ var QD = {
   empresa:{t:"text",l:"Empresa",ph:"Nome da empresa",s:"Empresa",req:1,ac:"organization"},
   papel:{t:"one",l:"Qual é o seu papel nessa demanda?",s:"Papel",o:["Dono(a) / Sócio(a)","Diretoria / C-level","RH / Pessoas & Cultura","Organizo o evento","Outro"]},
   fone:{t:"text",l:"WhatsApp para contato",ph:"(DDD) 9 9999-9999",s:"WhatsApp",req:1,im:"tel",ac:"tel"},
-  email:{t:"text",l:"E-mail",opt:1,ph:"voce@empresa.com.br",s:"E-mail",im:"email",ac:"email"},
+  email:{t:"text",l:"E-mail",ph:"voce@empresa.com.br",s:"E-mail",im:"email",ac:"email"},
 
   publico:{t:"many",l:{palestra:"Quem vai estar na plateia?",workshop:"Quem vai participar?"},opt:"pode marcar mais de um",s:"Público",o:["Liderança / C-level","Gestores / média liderança","Times operacionais","Time técnico / TI","Comercial / vendas","Mix geral da empresa"]},
-  tamanho:{t:"text",l:"Quantas pessoas, aproximadamente?",h:{workshop:"Ajuda a desenhar os grupos e as dinâmicas."},ph:"Quantidade estimada de participantes",s:"Tamanho estimado"},
+  tamanho:{t:"text",l:"Quantas pessoas, aproximadamente?",h:{workshop:"Ajuda a desenhar os grupos e as dinâmicas."},ph:"Ex.: 120",s:"Tamanho estimado",im:"numeric",max:4,num:1,cls:"short"},
   maturidade:{t:"one",l:"Como esse público está em relação à IA hoje?",s:"Maturidade em IA",o:["Começando agora","Já usam ChatGPT e similares","Já testam agentes e automações","Misto, varia muito"]},
 
   motivo:{t:"many",l:{palestra:"Por que uma palestra de IA agora?",workshop:"Por que um workshop de IA agora?"},opt:"pode marcar mais de um",s:"Por que agora",o:["Evento interno / convenção","Kick-off de projeto de IA","Sensibilizar a liderança","Alinhar o time numa direção","Capacitar o time na prática","Pedido da diretoria / conselho","Outro motivo"]},
@@ -388,7 +402,7 @@ var QD = {
   ws_equilibrio:{t:"one",l:"Como equilibrar conteúdo e mão na massa?",s:"Equilíbrio",o:["Mais conteúdo","Equilibrado","Mais mão na massa"]},
   ws_dinamica:{t:"one",l:"Como prefere organizar as dinâmicas em grupo?",s:"Dinâmicas em grupo",o:["Misturando setores","Cada setor no seu grupo","Por nível de liderança","Vocês sugerem"]},
   ws_desafios:{t:"area",l:"Quais desafios reais da empresa poderiam virar exercício?",h:"Um processo que trava, uma rotina manual, um gargalo no atendimento. Quanto mais real, mais o time aprende.",ph:"Conte os desafios que vierem à cabeça...",s:"Desafios para exercícios"},
-  ws_entrega:{t:"many",l:"O que a turma deveria levar ao final?",opt:"pode marcar mais de um",s:"Entregáveis",o:["Mapa de oportunidades por área","Prompts e rotinas prontos para usar","Um primeiro agente ou automação desenhado","Plano de próximos passos","Vocês sugerem"]},
+  ws_entrega:{t:"many",l:"O que a turma deveria levar ao final?",opt:"pode marcar mais de um",s:"Entregáveis",o:["Mapa de oportunidades por área","Prompts e rotinas prontos para usar","Um primeiro agente ou automação desenhado","Laboratório de IA","Plano de próximos passos","Vocês sugerem"]},
   ws_estrutura:{t:"many",l:"Estrutura disponível para o dia",opt:"pode marcar mais de um",s:"Estrutura",o:["Notebooks para os participantes","Wi-fi estável","Mesas para trabalho em grupo","Telão e som","Ainda vou confirmar"]},
   ws_ferramentas:{t:"text",l:"Há ferramentas de IA liberadas ou restritas na empresa?",opt:1,ph:"Ex.: ChatGPT liberado, Copilot corporativo, dados sensíveis restritos",s:"Ferramentas liberadas"},
 
@@ -447,7 +461,7 @@ var R = {
   ws_duracao:{"2 horas":"Duas horas: um módulo focado, com uma prática central.","Uma tarde (4h com intervalo)":"Uma tarde rende dois módulos de conteúdo e prática, com intervalo no meio.","Dia inteiro":"Dá para fazer, mas um dia inteiro cansa. Desenho com mais pausas e dinâmicas, ou dividimos em dois encontros.","A definir juntos":"Sem problema, desenhamos juntos na conversa."},
   ws_equilibrio:{"Mais conteúdo":"Mais base conceitual, com prática pontual.","Equilibrado":"Equilíbrio: entende e já aplica.","Mais mão na massa":"Gosto disso. A turma sai fazendo, não só ouvindo."},
   ws_dinamica:{"Misturando setores":"Grupos mistos geram ideias que atravessam a empresa.","Cada setor no seu grupo":"Por setor, as ideias já nascem aplicáveis.","Por nível de liderança":"Por nível, cada grupo fala a mesma língua.","Vocês sugerem":"Combinado. Sugiro a formação depois de entender a turma."},
-  ws_entrega:{_:"Ótimo. Desenho os exercícios de trás para frente, a partir disso."},
+  ws_entrega:{"Laboratório de IA":"Boa. A turma sai com o laboratório de IA desenhado para seguir rodando depois.",_:"Ótimo. Desenho os exercícios de trás para frente, a partir disso."},
   formato:{"Presencial":"Presencial é onde a energia da sala aparece.","Online":"Online funciona bem. Adapto as dinâmicas para a tela.","Híbrido":"Híbrido pede cuidado com quem está remoto. Anotado."},
   verba:{_:"Obrigado pela transparência. Ajuda a montar a proposta certa."}
 };
@@ -479,8 +493,15 @@ function wipe(){ try{ localStorage.removeItem(KEY); }catch(e){} }
 var sayEl=document.getElementById("say"), ag=document.getElementById("ag");
 var typeT=0, lastMsg="";
 var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var toastEl=document.getElementById("toast"), toastT=0, agVis=true;
+try{ new IntersectionObserver(function(es){ agVis=es[0].isIntersecting; },{threshold:.35}).observe(document.querySelector(".agcard")); }catch(e){}
+function toast(msg){
+  if(toast.mute || innerWidth>980 || agVis || !toastEl) return;
+  document.getElementById("toastx").textContent=msg; toastEl.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.classList.remove("show"); },3400);
+}
 function say(msg){
-  if(!msg || msg===lastMsg) return; lastMsg=msg;
+  if(!msg || msg===lastMsg) return; lastMsg=msg; toast(msg);
   clearInterval(typeT);
   if(RM){ sayEl.textContent=msg; return; }
   var i=0; sayEl.innerHTML='<span class="cur"></span>';
@@ -523,7 +544,7 @@ function progress(){
   document.getElementById("pfill").style.width=p+"%";
   document.getElementById("pfill2").style.width=p+"%";
   var n=steps().length;
-  document.getElementById("pstep").textContent = !S.tipo || S.step===0 ? "Início" : (S.step===n ? "Revisão final" : "Passo "+S.step+" de "+(n-1));
+  document.getElementById("pstep").textContent = !S.tipo || S.step===0 ? "Início" : (S.step===n ? "Concluído" : "Passo "+S.step+" de "+(n-1));
   renderMap();
 }
 function stepDone(st){ if(st.k==="resumo") return false; var ks=flat(st.q).filter(function(k){ return QD[k] && QD[k].t!=="tempo"; }); return ks.some(has); }
@@ -533,8 +554,8 @@ function renderMap(){
   m.hidden=false;
   var h='<h4>'+(S.tipo==="workshop"?"Briefing de workshop":"Briefing de palestra")+'</h4>';
   steps().forEach(function(st,i){
-    var n=i+1, cls="mi"+(S.step===n?" cur":(stepDone(st)?" done":""));
-    var mark = (S.step!==n && stepDone(st)) ? I.check : n;
+    var n=i+1, fin=st.k==="resumo" && S.step===n, cls="mi"+(fin?" done fin":(S.step===n?" cur":(stepDone(st)?" done":"")));
+    var mark = (fin || (S.step!==n && stepDone(st))) ? I.check : n;
     h+='<button type="button" class="'+cls+'" data-go="'+n+'"><span class="mn">'+mark+'</span><span>'+esc(st.n)+'</span></button>';
   });
   m.innerHTML=h;
@@ -551,7 +572,7 @@ function labelHTML(k,d,forId){
 function fieldHTML(k){
   var d=QD[k], v=S.v[k];
   if(d.t==="text"){
-    return labelHTML(k,d,true)+'<input type="text" id="f-'+k+'" data-k="'+k+'" value="'+esc(v||"")+'" placeholder="'+esc(d.ph||"")+'"'+(d.im?' inputmode="'+d.im+'"':"")+(d.ac?' autocomplete="'+d.ac+'"':' autocomplete="off"')+'>';
+    return labelHTML(k,d,true)+'<input type="text"'+(d.cls?' class="'+d.cls+'"':"")+' id="f-'+k+'" data-k="'+k+'" value="'+esc(v||"")+'" placeholder="'+esc(d.ph||"")+'"'+(d.im?' inputmode="'+d.im+'"':"")+(d.max?' maxlength="'+d.max+'"':"")+(d.ac?' autocomplete="'+d.ac+'"':' autocomplete="off"')+'>';
   }
   if(d.t==="area"){
     return labelHTML(k,d,true)+'<div class="fld"><textarea id="f-'+k+'" data-k="'+k+'" placeholder="'+esc(d.ph||"")+'">'+esc(v||"")+'</textarea>'+
@@ -672,8 +693,8 @@ function texto(){
   return L.join("\n").trim();
 }
 function summaryHTML(){
-  var MN={nome:"seu nome",empresa:"empresa",fone:"WhatsApp"}, miss=[]; ["nome","empresa","fone"].forEach(function(k){ if(!has(k)) miss.push(MN[k]); });
-  var h='<section class="g card"><div class="shead"><span class="stepn">Revisão final</span><button type="button" class="tchip" data-go="0">'+(S.tipo==="workshop"?"Workshop":"Palestra")+' · trocar</button></div>'+
+  var MN={nome:"seu nome",empresa:"empresa",fone:"WhatsApp",email:"e-mail"}, miss=[]; ["nome","empresa","fone","email"].forEach(function(k){ if(!has(k)) miss.push(MN[k]); });
+  var h='<section class="g card"><div class="shead"><span class="stepn ok">'+I.check+'Concluído</span><button type="button" class="tchip" data-go="0">'+(S.tipo==="workshop"?"Workshop":"Palestra")+' · trocar</button></div>'+
     '<h2>Suas respostas estão <span class="gtx">prontas</span>.</h2><p class="sdesc">Revise e envie pelo WhatsApp. Se quiser mudar algo, toque em editar.</p>';
   sections().forEach(function(s,i){
     h+='<div class="sumsec" style="--i:'+i+'"><div class="sh"><h3>'+s.n+'. '+esc(s.title)+'</h3><button type="button" class="ed" data-go="'+s.n+'">Editar</button></div>';
@@ -683,10 +704,10 @@ function summaryHTML(){
   });
   if(miss.length) h+='<div class="warn">Falta preencher: '+miss.join(", ")+'. Sem isso eu não consigo retornar o contato. <button type="button" class="ed" data-go="1">Completar</button></div>';
   h+='<details class="g raw"><summary>Ver o texto que será enviado</summary><textarea id="outbox" spellcheck="false" aria-label="Texto do briefing">'+esc(texto())+'</textarea></details>'+
-    '<div class="send"><button type="button" class="cta wa" data-act="zap">'+I.wa+'Enviar no WhatsApp</button><button type="button" class="cta ghost" data-act="copy">Copiar respostas</button></div>'+
+    '<div class="snav"><button type="button" class="cta ghost" data-act="prev">'+I.back+'<span>Voltar</span></button><button type="button" class="cta wa" data-act="zap">'+I.wa+'<span>Enviar no WhatsApp</span></button></div>'+
+    '<div class="send"><button type="button" class="lnk" data-act="copy">Copiar respostas</button><span aria-hidden="true">·</span><button type="button" class="lnk" data-act="fresh">Começar um novo briefing</button></div>'+
     '<div class="okmsg" id="okmsg" role="status"></div>'+
-    '<div class="sign"><p>Obrigado pelo tempo e pelo cuidado nas respostas. <b>Com esse mapa em mãos, a nossa conversa começa dois passos à frente.</b></p><div class="who2">Igor Drews<span>AUTONOM.IA · Estratégia de IA para líderes</span></div></div>'+
-    '<div class="snav"><button type="button" class="cta ghost" data-act="prev">'+I.back+'<span>Voltar</span></button><button type="button" class="cta ghost" data-act="fresh">Novo briefing</button></div></section>';
+    '<div class="sign"><p>Obrigado pelo tempo e pelo cuidado nas respostas. <b>Com esse mapa em mãos, a nossa conversa começa dois passos à frente.</b></p><div class="who2">Igor Drews<span>AUTONOM.IA · Estratégia de IA para líderes</span></div></div></section>';
   return h;
 }
 
@@ -701,20 +722,23 @@ function go(n,dir){
   setTimeout(function(){
     stage.innerHTML = n===0 ? heroHTML() : stepHTML(n);
     stage.classList.remove("out"); void stage.offsetWidth; stage.classList.add(back?"inB":"inF");
-    if(n>0 && S.tipo){ var st=steps()[n-1]; say(pick(INTRO[st.k])); if(st.k==="desenho") renderTempo(); if(st.k==="resumo") mood("party",2100); }
+    if(n>0 && S.tipo){ var st=steps()[n-1]; toast.mute=1; say(pick(INTRO[st.k])); toast.mute=0; if(st.k==="desenho") renderTempo(); if(st.k==="resumo") mood("party",2100); }
     else say(S.tipo ? "Quer trocar? Escolha palestra ou workshop. O que já respondeu continua aqui." : (PRE ? "Pelo link, imagino que seja "+(PRE==="workshop"?"um workshop":"uma palestra")+". É isso?" : "Oi! Vou acompanhar você neste briefing. Para começar: palestra ou workshop?"));
     progress();
+    if(n>0 && window.matchMedia && matchMedia("(pointer:fine)").matches){ var fq=stage.querySelector(".q"), ff=fq && fq.querySelector("input[type=text],textarea"); if(ff && !ff.value) try{ ff.focus({preventScroll:true}); }catch(err){} }
     var top = document.querySelector(".shell").getBoundingClientRect().top + window.pageYOffset - 90;
     if(window.pageYOffset > top) window.scrollTo({top:Math.max(0,top),behavior:RM?"auto":"smooth"});
   }, n===S.step && stage.innerHTML==="" ? 0 : 220);
 }
 function validate(n){
   var st=steps()[n-1]; if(!st || st.k!=="voce") return true;
-  var miss=["nome","empresa","fone"].filter(function(k){ return !has(k); });
-  if(!miss.length) return true;
+  var miss=["nome","empresa","fone","email"].filter(function(k){ return !has(k); });
+  var bad = !miss.length && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(S.v.email).trim());
+  if(!miss.length && !bad) return true;
+  if(bad) miss=["email"];
   miss.forEach(function(k){ var w=document.querySelector('[data-q="'+k+'"]'); if(w){ w.classList.remove("err"); void w.offsetWidth; w.classList.add("err"); } });
   var f=document.getElementById("f-"+miss[0]); if(f) f.focus();
-  say("Só preciso do seu nome, empresa e WhatsApp para conseguir retornar. O resto pode ficar em branco se preferir.");
+  say(bad ? "Confira o e-mail: parece que falta alguma parte dele." : "Preciso do seu nome, empresa, WhatsApp e e-mail para conseguir retornar. O resto pode ficar em branco se preferir.");
   mood("nod",650);
   return false;
 }
@@ -769,6 +793,7 @@ document.addEventListener("click",function(e){
 document.addEventListener("input",function(e){
   var t=e.target, k=t.getAttribute && t.getAttribute("data-k");
   if(!k) return;
+  if(QD[k] && QD[k].num && /\D/.test(t.value)) t.value=t.value.replace(/\D/g,"").slice(0,QD[k].max||4);
   S.v[k]=t.value; save(); progress();
   var w=t.closest(".err"); if(w && t.value.trim()) w.classList.remove("err");
   ag.classList.add("attn"); clearTimeout(t._at); t._at=setTimeout(function(){ ag.classList.remove("attn"); },900);
