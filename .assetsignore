@@ -1,0 +1,25 @@
+# Arquivos do repositório que NÃO devem ser publicados no site.
+# Tudo o que não estiver listado aqui continua publicado normalmente.
+
+# Pastas e arquivos ocultos (configuração de agentes, git, editor)
+.*
+**/.*
+
+# Documentação e arquivos de trabalho
+*.md
+TEMP
+docs
+tools
+squads
+design-system
+design-system-components
+components
+public
+tokens.json
+wrangler.jsonc
+
+# Versões antigas e protótipos (continuam no repositório como backup)
+index-legacy.html
+AUTONOM.IA - Homepage.html
+*.jsx
+styles-*.css

@@ -4,23 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="facebook-domain-verification" content="mt7rru0a7l6uo7yqxc2wnnsuni5k00" />
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '152737685478279');
-fbq('track', 'PageView');
-fbq('track', 'Schedule');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=152737685478279&amp;ev=PageView&amp;noscript=1"/></noscript>
-<!-- End Meta Pixel Code -->
+<script src="/assets/pixel.js"></script>
 <title>Agendamento confirmado · AUTONOM.IA</title>
 <meta name="description" content="Sua Sessão Estratégica de IA está agendada. Confira o convite no seu e-mail." />
 <meta name="theme-color" content="#0c0913" />
@@ -157,6 +141,7 @@ details p{margin:0;padding:0 24px 22px;color:#b9b1cb}
     <div class="g badge"><i style="background:#3ddc97;box-shadow:0 0 12px #3ddc97"></i>Agendamento confirmado</div>
     <h1 style="margin-top:24px">Sua <span class="gtx">Sessão Estratégica de IA</span> está agendada.</h1>
     <p class="lead" style="margin:20px 0 0">O convite já está a caminho do seu e-mail, com o link da reunião. Nos vemos lá.</p>
+    <p class="g chip" id="aut-quando" hidden style="margin-top:18px;font-size:15px;padding:12px 20px"></p>
     <ol class="list" style="margin-top:30px;max-width:620px">
       <li class="g"><span class="num">1</span><span><b>Confira seu e-mail</b> e aceite o convite para garantir o horário na sua agenda.</span></li>
       <li class="g"><span class="num">2</span><span>Separe <b>30 minutos sem interrupções</b>: a conversa é direta ao ponto.</span></li>
@@ -185,5 +170,13 @@ details p{margin:0;padding:0 24px 22px;color:#b9b1cb}
   })();
 </script>
 </div>
+<script>
+  // Mostra o horário agendado, quando a pessoa veio do agendamento no site
+  (function(){var b=null;try{b=JSON.parse(sessionStorage.getItem('aut_booking')||'null')}catch(e){}
+    if(!b||!b.start)return;var d=new Date(b.start);if(isNaN(d))return;
+    var t=d.toLocaleString('pt-BR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+    var el=document.getElementById('aut-quando');el.textContent='📅 '+t.charAt(0).toUpperCase()+t.slice(1)+' (horário de Brasília)';el.hidden=false;})();
+</script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
