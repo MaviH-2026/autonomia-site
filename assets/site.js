@@ -1,7 +1,7 @@
 /* AUTONOM.IA · scripts comuns do site
    1. Guarda UTMs e identificadores de clique (primeiro e último toque, 90 dias)
-   2. Aviso de cookies (LGPD) e preferências
-   3. Microsoft Clarity, só com consentimento
+   2. Microsoft Clarity
+   3. (sem aviso de cookies)
    4. Agenda Cal.com embutida nos botões [data-book], com evento Schedule real
    5. Link de Privacidade no rodapé                                              */
 (function () {
@@ -22,9 +22,7 @@
   function fb() { if (typeof window.fbq === 'function') window.fbq.apply(null, arguments); }
   function cl() { if (typeof window.clarity === 'function') window.clarity.apply(null, arguments); }
 
-  var mode = window.AUT_CONSENT_MODE || 'opt-in';
-  function choice() { return get(KEY); }
-  function granted() { var c = choice(); return c === 'all' || (c === null && mode === 'opt-out'); }
+  function granted() { return true; }
 
   /* 1. UTMs -------------------------------------------------------------- */
   var PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
@@ -63,10 +61,7 @@
     if (camp) cl('set', 'utm_campaign', camp);
   }
 
-  function applyConsent() {
-    if (granted()) { fb('consent', 'grant'); loadClarity(); }
-    else { fb('consent', 'revoke'); if (window.__autClarity) cl('consent', false); }
-  }
+  function applyConsent() { fb('consent', 'grant'); loadClarity(); }
 
   /* 2. Aviso de cookies --------------------------------------------------- */
   var css = '' +
@@ -113,8 +108,7 @@
     var f = document.querySelector('footer'); if (!f || f.querySelector('.autpv')) return;
     addCss();
     var d = document.createElement('div'); d.className = 'autpv';
-    d.innerHTML = '<a href="/privacidade">Privacidade</a><button type="button">Preferências de cookies</button>';
-    d.querySelector('button').addEventListener('click', showBanner);
+    d.innerHTML = '<a href="/privacidade">Privacidade</a>';
     f.appendChild(d);
   }
 
@@ -213,7 +207,6 @@
   /* Início ----------------------------------------------------------------- */
   function start() {
     applyConsent();
-    if (choice() === null) showBanner();
     footerLinks();
     wireBooking();
   }
